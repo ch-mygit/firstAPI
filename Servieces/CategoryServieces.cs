@@ -8,16 +8,16 @@ namespace Servieces
 {
     internal class CategoryServieces : ICategoryServieces
     {
-        ICategoryServieces repo;
+        ICategoryServieces services;
 
-        public CategoryServieces(ICategoryServieces repo)
+        public CategoryServieces(ICategoryServieces services)
         {
-            this.repo = repo;
+            this.services = services;
         }
 
         public async Task<List<Category>> Get()
         {
-            return await repo.Get();
+            return await services.Get();
 
         }
     }

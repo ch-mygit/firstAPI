@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "sBVF4O+w6Aw=",
+  "dgSpecHash": "YathvdGdePU=",
   "success": true,
   "projectFilePath": "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositorys.csproj",
   "expectedPackageFiles": [
@@ -34,6 +34,9 @@
     "C:\\Users\\Chavi\\.nuget\\packages\\microsoft.identitymodel.protocols.openidconnect\\7.7.1\\microsoft.identitymodel.protocols.openidconnect.7.7.1.nupkg.sha512",
     "C:\\Users\\Chavi\\.nuget\\packages\\microsoft.identitymodel.tokens\\7.7.1\\microsoft.identitymodel.tokens.7.7.1.nupkg.sha512",
     "C:\\Users\\Chavi\\.nuget\\packages\\microsoft.sqlserver.server\\1.0.0\\microsoft.sqlserver.server.1.0.0.nupkg.sha512",
+    "C:\\Users\\Chavi\\.nuget\\packages\\nlog\\6.2.2\\nlog.6.2.2.nupkg.sha512",
+    "C:\\Users\\Chavi\\.nuget\\packages\\nlog.extensions.logging\\6.3.0\\nlog.extensions.logging.6.3.0.nupkg.sha512",
+    "C:\\Users\\Chavi\\.nuget\\packages\\nlog.web.aspnetcore\\6.3.0\\nlog.web.aspnetcore.6.3.0.nupkg.sha512",
     "C:\\Users\\Chavi\\.nuget\\packages\\system.clientmodel\\1.8.0\\system.clientmodel.1.8.0.nupkg.sha512",
     "C:\\Users\\Chavi\\.nuget\\packages\\system.configuration.configurationmanager\\9.0.11\\system.configuration.configurationmanager.9.0.11.nupkg.sha512",
     "C:\\Users\\Chavi\\.nuget\\packages\\system.diagnostics.eventlog\\9.0.11\\system.diagnostics.eventlog.9.0.11.nupkg.sha512",

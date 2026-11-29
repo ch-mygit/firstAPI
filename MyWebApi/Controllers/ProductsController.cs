@@ -18,36 +18,37 @@ namespace MyWebApi.Controllers
         }
         // GET: api/<ProductsController>
         [HttpGet]
-        public async Task< List<Product>> Get()
+        public async Task<(List<Product> Items, int TotalCount)> Get(int position, int skip, string? desc, [FromQuery] int?[] categoryIds, int? minPrice, int? maxPrice)
         {
-            var c=await repository.Get();
+             
+            var c=await repository.Get( position,  skip,  desc,categoryIds,minPrice, maxPrice);
             return c;
             
         }
 
-        // GET api/<ProductsController>/5
-        [HttpGet("{id}")]
-        public string Get(int id)
-        {
-            return "value";
-        }
+        //// GET api/<ProductsController>/5
+        //[HttpGet("{id}")]
+        //public string Get(int id)
+        //{
+        //    return "value";
+        //}
 
-        // POST api/<ProductsController>
-        [HttpPost]
-        public void Post([FromBody] string value)
-        {
-        }
+        //// POST api/<ProductsController>
+        //[HttpPost]
+        //public void Post([FromBody] string value)
+        //{
+        //}
 
-        // PUT api/<ProductsController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
-        {
-        }
+        //// PUT api/<ProductsController>/5
+        //[HttpPut("{id}")]
+        //public void Put(int id, [FromBody] string value)
+        //{
+        //}
 
-        // DELETE api/<ProductsController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
-        }
+        //// DELETE api/<ProductsController>/5
+        //[HttpDelete("{id}")]
+        //public void Delete(int id)
+        //{
+        //}
     }
 }

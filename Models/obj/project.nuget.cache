@@ -1,8 +1,19 @@
 {
   "version": 2,
-  "dgSpecHash": "B/BC0cZ+2QA=",
+  "dgSpecHash": "qp3zr5fwSJw=",
   "success": true,
   "projectFilePath": "D:\\יד\\API\\MyWebApi\\Models\\Models.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "C:\\Users\\Chavi\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\10.0.0\\microsoft.extensions.configuration.abstractions.10.0.0.nupkg.sha512",
+    "C:\\Users\\Chavi\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\10.0.0\\microsoft.extensions.dependencyinjection.10.0.0.nupkg.sha512",
+    "C:\\Users\\Chavi\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.0\\microsoft.extensions.dependencyinjection.abstractions.10.0.0.nupkg.sha512",
+    "C:\\Users\\Chavi\\.nuget\\packages\\microsoft.extensions.logging\\10.0.0\\microsoft.extensions.logging.10.0.0.nupkg.sha512",
+    "C:\\Users\\Chavi\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\10.0.0\\microsoft.extensions.logging.abstractions.10.0.0.nupkg.sha512",
+    "C:\\Users\\Chavi\\.nuget\\packages\\microsoft.extensions.options\\10.0.0\\microsoft.extensions.options.10.0.0.nupkg.sha512",
+    "C:\\Users\\Chavi\\.nuget\\packages\\microsoft.extensions.primitives\\10.0.0\\microsoft.extensions.primitives.10.0.0.nupkg.sha512",
+    "C:\\Users\\Chavi\\.nuget\\packages\\nlog\\6.2.2\\nlog.6.2.2.nupkg.sha512",
+    "C:\\Users\\Chavi\\.nuget\\packages\\nlog.extensions.logging\\6.3.0\\nlog.extensions.logging.6.3.0.nupkg.sha512",
+    "C:\\Users\\Chavi\\.nuget\\packages\\nlog.web.aspnetcore\\6.3.0\\nlog.web.aspnetcore.6.3.0.nupkg.sha512"
+  ],
   "logs": []
 }

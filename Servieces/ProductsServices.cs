@@ -9,16 +9,16 @@ namespace Servieces
 {
     internal class ProductsServices : IProductsServices
     {
-        IProductsServices repo;
+        IProductsServices services;
 
-        public ProductsServices(IProductsServices repo)
+        public ProductsServices(IProductsServices services)
         {
-            this.repo = repo;
+            this.services = services;
         }
         public async Task<List<Product>> Get()
         {
 
-            return await repo.Get();
+            return await services.Get();
 
         }
     }

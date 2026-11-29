@@ -2,6 +2,7 @@
 #nullable disable
 using System;
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 
 namespace Models
 {
@@ -17,7 +18,7 @@ namespace Models
         public int UserId { get; set; }
 
         public virtual ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
-
+        [JsonIgnore]
         public virtual User User { get; set; }
     }
 }

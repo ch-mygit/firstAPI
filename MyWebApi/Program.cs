@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using NLog.Web;
 using Repositorys;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,8 +13,9 @@ builder.Services.AddDbContext<DbContext>();
 builder.Services.AddDbContext<storeDBContext>(option=>option.UseSqlServer(builder.Configuration.GetConnectionString("home")),ServiceLifetime.Transient);
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddOpenApi();
-
+builder.Host.UseNLog();
 
 var app = builder.Build();
 
