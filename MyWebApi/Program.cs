@@ -1,12 +1,33 @@
+using Microsoft.EntityFrameworkCore;
+using Repositorys;
+
 var builder = WebApplication.CreateBuilder(args);
+//string connectionString = "Data Source=localhost\\SQLEXPRESS;Initial Catalog=storeDB;Integrated Security=True;Trust Server Certificate=True";
 
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddScoped<Repositorys.Irepository, Repositorys.repository>();
+builder.Services.AddDbContext<DbContext>();
+builder.Services.AddDbContext<storeDBContext>(option=>option.UseSqlServer(builder.Configuration.GetConnectionString("home")),ServiceLifetime.Transient);
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddOpenApi();
+
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/openapi/v1.json", "v1");
+    });
+}
 
 app.UseHttpsRedirection();
 

@@ -7,7 +7,7 @@ async function getResponse() {
             password: document.querySelector(".password").value,
             email: document.querySelector(".email").value
         }
-        const responsePost = await fetch('API/Users', {
+        const responsePost = await fetch('api/Users', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -28,18 +28,18 @@ async function getResponse() {
 }
 async function getResposeLogin() {
    
-    const LogData = {
+    const LoginData = {
         password: document.querySelector(".password2").value,
         email: document.querySelector(".email2").value
 
     }
     try {
-    const responsePost = await fetch('API/Users/login', {
+    const responsePost = await fetch('api/Users/login', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
         },
-        body: JSON.stringify(LogData)
+        body: JSON.stringify(LoginData)
 
     });
         if (!responsePost.ok) { throw new Error(`HTTP error! status:' ${responsePost.status()}`) }
@@ -55,7 +55,7 @@ async function getResposeLogin() {
 }
 async function CheckPassword() {
     pass = document.querySelector(".password").value;
-    const responsePost = await fetch('API/passwords', {
+    const responsePost = await fetch('api/passwords', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -69,4 +69,10 @@ async function CheckPassword() {
     goodpassword = document.getElementById("goodPassword");
     goodpassword.value =res;
 
+}
+async function getProducts() {
+    const responseGet = await fetch('api/Products');
+    const dataGet = await responseGet.json();
+   
+   
 }

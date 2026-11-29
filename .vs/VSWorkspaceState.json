@@ -2,8 +2,8 @@
   "ExpandedNodes": [
     "",
     "\\MyWebApi",
+    "\\MyWebApi\\Controllers",
     "\\MyWebApi\\wwwroot"
   ],
-  "SelectedNode": "\\MyWebApi\\wwwroot\\home.html",
   "PreviewInSolutionExplorer": false
 }

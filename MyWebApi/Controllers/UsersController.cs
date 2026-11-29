@@ -1,15 +1,21 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using static Models.Model;
+using  Models;
 using Servieces;
 using System.Text.Json;
+using Repositorys;
 
 namespace MyWebApi.Controllers
 {
-
     [Route("api/[controller]")]
     [ApiController]
     public class UsersController : ControllerBase
     {
+        Irepository repository;
+
+        public UsersController(Irepository repository)
+        {
+            this.repository = repository;
+        }
         // GET: api/<UserController>
         [HttpGet]
         public IEnumerable<string> Get()
@@ -26,32 +32,41 @@ namespace MyWebApi.Controllers
 
         // POST api/<UserController>
         [HttpPost]
-        public ActionResult<User> Post([FromBody] User user)
+        public async Task< ActionResult> Post([FromBody] User user)
         {
-            int numberOfUsers = System.IO.File.ReadLines("E:\\יד\\API\\MyWebApi\\MyWebApi\\text.txt").Count();
-            user.userId = numberOfUsers + 1;
-            string userJson = JsonSerializer.Serialize(user);
-            System.IO.File.AppendAllText("E:\\יד\\API\\MyWebApi\\MyWebApi\\text.txt", userJson +
-            Environment.NewLine);
-            return CreatedAtAction(nameof(Get), new { id = user.userId },
-            user);
+            //int numberOfUsers = System.IO.File.ReadLines(path).Count();
+            //user.userId = numberOfUsers + 1;
+            //string userJson = JsonSerializer.Serialize(user);
+            //System.IO.File.AppendAllText(path, userJson +
+            //Environment.NewLine);
+            //return CreatedAtAction(nameof(Get), new { id = user.userId },
+            //user);
+            
+            repository.Post(user);
+            return Ok();
         }
         [HttpPost("login")]
         public ActionResult<User> PostLogin([FromBody] LoginUser loginUser)
         {
-            using (StreamReader reader = System.IO.File.OpenText("E:\\יד\\API\\MyWebApi\\MyWebApi\\text.txt"))
+            //using (StreamReader reader = System.IO.File.OpenText(path))
+            //{
+            //    string? currentUserInFile;
+            //    while ((currentUserInFile = reader.ReadLine()) != null)
+            //    {
+            //        User user =
+            //        JsonSerializer.Deserialize<User>(currentUserInFile);
+            //        if (user.email == loginUser.email && user.password ==
+            //        loginUser.password)
+            //            return user;
+            //    }
+            //    return NoContent();
+            //}
+            var res=repository.PostLogin(loginUser);
+            if (res != null)
             {
-                string? currentUserInFile;
-                while ((currentUserInFile = reader.ReadLine()) != null)
-                {
-                    User user =
-                    JsonSerializer.Deserialize<User>(currentUserInFile);
-                    if (user.email == loginUser.email && user.password ==
-                    loginUser.password)
-                        return user;
-                }
-                return NotFound();
+                return Ok(res);
             }
+            return NoContent();
         }
 
 
@@ -59,26 +74,26 @@ namespace MyWebApi.Controllers
             [HttpPut("{id}")]
             public void Put(int id, [FromBody] User user)
             {
-                string textToReplace = string.Empty;
-                using (StreamReader reader =
-                System.IO.File.OpenText("E:\\יד\\API\\MyWebApi\\MyWebApi\\text.txt"))
-                {
-                    string currentUserInFile;
-                    while ((currentUserInFile = reader.ReadLine()) != null)
-                    {
-                        User user1 =
-                        JsonSerializer.Deserialize<User>(currentUserInFile);
-                        if (user1.userId == id)
-                            textToReplace = currentUserInFile;
-                    }
-                }
-                if (textToReplace != string.Empty)
-                {
-                    string text = System.IO.File.ReadAllText("E:\\יד\\API\\MyWebApi\\MyWebApi\\text.txt");
-                    text = text.Replace(textToReplace,
-                    JsonSerializer.Serialize(user));
-                    System.IO.File.WriteAllText("E:\\יד\\API\\MyWebApi\\MyWebApi\\text.txt", text);
-                }
+                //string textToReplace = string.Empty;
+                //using (StreamReader reader =
+                //System.IO.File.OpenText(path))
+                //{
+                //    string currentUserInFile;
+                //    while ((currentUserInFile = reader.ReadLine()) != null)
+                //    {
+                //        User user1 =
+                //        JsonSerializer.Deserialize<User>(currentUserInFile);
+                //        if (user1.userId == id)
+                //            textToReplace = currentUserInFile;
+                //    }
+                //}
+                //if (textToReplace != string.Empty)
+                //{
+                //    string text = System.IO.File.ReadAllText(path);
+                //    text = text.Replace(textToReplace,
+                //    JsonSerializer.Serialize(user));
+                //    System.IO.File.WriteAllText(path, text);
+                //}
             }
 
             // DELETE api/<UserController>/5

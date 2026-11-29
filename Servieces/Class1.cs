@@ -2,42 +2,46 @@
 using Repositorys;
 namespace Servieces
 {
-    public class servieces
+    public class Servieces : IServieces
     {
-        repository repo=new repository();
-       
-        
-            // GET: api/<passwordsController>
+        IServieces repo;
 
-            public IEnumerable<string> Get()
-            {
-                return repo.Get();
-            }
+        public Servieces(IServieces repo)
+        {
+            this.repo = repo;
+        }
 
-            // GET api/<passwordsController>/5
+        // GET: api/<passwordsController>
 
-            public User Get(int id) 
-            {
-                return repo.GetById(id);
-            }
+        public IEnumerable<string> Get()
+        {
+            return repo.Get();
+        }
 
-            // POST api/<passwordsController>
+        // GET api/<passwordsController>/5
 
-            public User Post(User user)
-            {
-                return repo.Post(user);
-            }
+        //public User Get(int id)
+        //{
+        //    //return repo.GetById(id);
+        //}
 
-            // PUT api/<passwordsController>/5
+        // POST api/<passwordsController>
 
-          
+        public User Post(User user)
+        {
+            return repo.Post(user);
+        }
 
-            // DELETE api/<passwordsController>/5
+        // PUT api/<passwordsController>/5
 
-            public void Delete(int id)
-            {
-            }
-        public User PostLogin( LoginUser loginUser)
+
+
+        // DELETE api/<passwordsController>/5
+
+        public void Delete(int id)
+        {
+        }
+        public User PostLogin(LoginUser loginUser)
         {
             return repo.PostLogin(loginUser);
         }
@@ -47,4 +51,6 @@ namespace Servieces
         }
 
     }
+
+
 }

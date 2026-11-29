@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "E:\\יד\\API\\MyWebApi\\MyWebApi\\MyWebApi.csproj": {}
+    "D:\\יד\\API\\MyWebApi\\MyWebApi\\MyWebApi.csproj": {}
   },
   "projects": {
-    "E:\\יד\\API\\MyWebApi\\Models\\Models.csproj": {
+    "D:\\יד\\API\\MyWebApi\\Models\\Models.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\יד\\API\\MyWebApi\\Models\\Models.csproj",
+        "projectUniqueName": "D:\\יד\\API\\MyWebApi\\Models\\Models.csproj",
         "projectName": "Models",
-        "projectPath": "E:\\יד\\API\\MyWebApi\\Models\\Models.csproj",
-        "packagesPath": "C:\\Users\\9143\\.nuget\\packages\\",
-        "outputPath": "E:\\יד\\API\\MyWebApi\\Models\\obj\\",
+        "projectPath": "D:\\יד\\API\\MyWebApi\\Models\\Models.csproj",
+        "packagesPath": "C:\\Users\\Chavi\\.nuget\\packages\\",
+        "outputPath": "D:\\יד\\API\\MyWebApi\\Models\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\9143\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Chavi\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -26,7 +26,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -46,7 +45,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "net10.0": {
@@ -68,7 +67,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -346,20 +345,20 @@
         }
       }
     },
-    "E:\\יד\\API\\MyWebApi\\MyWebApi\\MyWebApi.csproj": {
+    "D:\\יד\\API\\MyWebApi\\MyWebApi\\MyWebApi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\יד\\API\\MyWebApi\\MyWebApi\\MyWebApi.csproj",
+        "projectUniqueName": "D:\\יד\\API\\MyWebApi\\MyWebApi\\MyWebApi.csproj",
         "projectName": "MyWebApi",
-        "projectPath": "E:\\יד\\API\\MyWebApi\\MyWebApi\\MyWebApi.csproj",
-        "packagesPath": "C:\\Users\\9143\\.nuget\\packages\\",
-        "outputPath": "E:\\יד\\API\\MyWebApi\\MyWebApi\\obj\\",
+        "projectPath": "D:\\יד\\API\\MyWebApi\\MyWebApi\\MyWebApi.csproj",
+        "packagesPath": "C:\\Users\\Chavi\\.nuget\\packages\\",
+        "outputPath": "D:\\יד\\API\\MyWebApi\\MyWebApi\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\9143\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Chavi\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -368,7 +367,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -376,11 +374,11 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "E:\\יד\\API\\MyWebApi\\Models\\Models.csproj": {
-                "projectPath": "E:\\יד\\API\\MyWebApi\\Models\\Models.csproj"
+              "D:\\יד\\API\\MyWebApi\\Models\\Models.csproj": {
+                "projectPath": "D:\\יד\\API\\MyWebApi\\Models\\Models.csproj"
               },
-              "E:\\יד\\API\\MyWebApi\\Servieces\\Servieces.csproj": {
-                "projectPath": "E:\\יד\\API\\MyWebApi\\Servieces\\Servieces.csproj"
+              "D:\\יד\\API\\MyWebApi\\Servieces\\Servieces.csproj": {
+                "projectPath": "D:\\יד\\API\\MyWebApi\\Servieces\\Servieces.csproj"
               }
             }
           }
@@ -395,13 +393,21 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "dependencies": {
+            "Microsoft.AspNetCore.OpenApi": {
+              "target": "Package",
+              "version": "[10.0.15, )"
+            },
+            "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[10.3.1, )"
+            },
             "zxcvbn-core": {
               "target": "Package",
               "version": "[8.0.0-beta0002, )"
@@ -426,7 +432,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
@@ -844,20 +850,20 @@
         }
       }
     },
-    "E:\\יד\\API\\MyWebApi\\Repositorys\\Repositorys.csproj": {
+    "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositorys.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\יד\\API\\MyWebApi\\Repositorys\\Repositorys.csproj",
+        "projectUniqueName": "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositorys.csproj",
         "projectName": "Repositorys",
-        "projectPath": "E:\\יד\\API\\MyWebApi\\Repositorys\\Repositorys.csproj",
-        "packagesPath": "C:\\Users\\9143\\.nuget\\packages\\",
-        "outputPath": "E:\\יד\\API\\MyWebApi\\Repositorys\\obj\\",
+        "projectPath": "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositorys.csproj",
+        "packagesPath": "C:\\Users\\Chavi\\.nuget\\packages\\",
+        "outputPath": "D:\\יד\\API\\MyWebApi\\Repositorys\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\9143\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Chavi\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -866,7 +872,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -874,8 +879,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "E:\\יד\\API\\MyWebApi\\Models\\Models.csproj": {
-                "projectPath": "E:\\יד\\API\\MyWebApi\\Models\\Models.csproj"
+              "D:\\יד\\API\\MyWebApi\\Models\\Models.csproj": {
+                "projectPath": "D:\\יד\\API\\MyWebApi\\Models\\Models.csproj"
               }
             }
           }
@@ -890,12 +895,18 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[10.0.15, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -912,7 +923,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -1190,20 +1201,20 @@
         }
       }
     },
-    "E:\\יד\\API\\MyWebApi\\Servieces\\Servieces.csproj": {
+    "D:\\יד\\API\\MyWebApi\\Servieces\\Servieces.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\יד\\API\\MyWebApi\\Servieces\\Servieces.csproj",
+        "projectUniqueName": "D:\\יד\\API\\MyWebApi\\Servieces\\Servieces.csproj",
         "projectName": "Servieces",
-        "projectPath": "E:\\יד\\API\\MyWebApi\\Servieces\\Servieces.csproj",
-        "packagesPath": "C:\\Users\\9143\\.nuget\\packages\\",
-        "outputPath": "E:\\יד\\API\\MyWebApi\\Servieces\\obj\\",
+        "projectPath": "D:\\יד\\API\\MyWebApi\\Servieces\\Servieces.csproj",
+        "packagesPath": "C:\\Users\\Chavi\\.nuget\\packages\\",
+        "outputPath": "D:\\יד\\API\\MyWebApi\\Servieces\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\9143\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Chavi\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -1212,7 +1223,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -1220,11 +1230,11 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "E:\\יד\\API\\MyWebApi\\Models\\Models.csproj": {
-                "projectPath": "E:\\יד\\API\\MyWebApi\\Models\\Models.csproj"
+              "D:\\יד\\API\\MyWebApi\\Models\\Models.csproj": {
+                "projectPath": "D:\\יד\\API\\MyWebApi\\Models\\Models.csproj"
               },
-              "E:\\יד\\API\\MyWebApi\\Repositorys\\Repositorys.csproj": {
-                "projectPath": "E:\\יד\\API\\MyWebApi\\Repositorys\\Repositorys.csproj"
+              "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositorys.csproj": {
+                "projectPath": "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositorys.csproj"
               }
             }
           }
@@ -1239,7 +1249,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "net10.0": {
@@ -1261,7 +1271,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
