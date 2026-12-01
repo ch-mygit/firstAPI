@@ -10,6 +10,7 @@
         "dependencies": {
           "Microsoft.AspNetCore.OpenApi": "10.0.15",
           "Models": "1.0.0",
+          "NLog.Web.AspNetCore": "6.3.0",
           "Servieces": "1.0.0",
           "Swashbuckle.AspNetCore": "10.3.1",
           "zxcvbn-core": "8.0.0-beta0002"
@@ -399,6 +400,39 @@
           }
         }
       },
+      "NLog/6.2.2": {
+        "runtime": {
+          "lib/netstandard2.1/NLog.dll": {
+            "assemblyVersion": "6.0.0.0",
+            "fileVersion": "6.2.2.5975",
+            "localPath": "NLog.dll"
+          }
+        }
+      },
+      "NLog.Extensions.Logging/6.3.0": {
+        "dependencies": {
+          "NLog": "6.2.2"
+        },
+        "runtime": {
+          "lib/net10.0/NLog.Extensions.Logging.dll": {
+            "assemblyVersion": "6.0.0.0",
+            "fileVersion": "6.3.0.0",
+            "localPath": "NLog.Extensions.Logging.dll"
+          }
+        }
+      },
+      "NLog.Web.AspNetCore/6.3.0": {
+        "dependencies": {
+          "NLog.Extensions.Logging": "6.3.0"
+        },
+        "runtime": {
+          "lib/net10.0/NLog.Web.AspNetCore.dll": {
+            "assemblyVersion": "6.0.0.0",
+            "fileVersion": "6.3.0.0",
+            "localPath": "NLog.Web.AspNetCore.dll"
+          }
+        }
+      },
       "Swashbuckle.AspNetCore/10.3.1": {
         "dependencies": {
           "Swashbuckle.AspNetCore.Swagger": "10.3.1",
@@ -504,6 +538,9 @@
         }
       },
       "Models/1.0.0": {
+        "dependencies": {
+          "NLog.Web.AspNetCore": "6.3.0"
+        },
         "runtime": {
           "Models.dll": {
             "assemblyVersion": "1.0.0.0",
@@ -514,7 +551,8 @@
       "Repositorys/1.0.0": {
         "dependencies": {
           "Microsoft.EntityFrameworkCore.SqlServer": "10.0.15",
-          "Models": "1.0.0"
+          "Models": "1.0.0",
+          "NLog.Web.AspNetCore": "6.3.0"
         },
         "runtime": {
           "Repositorys.dll": {
@@ -526,6 +564,7 @@
       "Servieces/1.0.0": {
         "dependencies": {
           "Models": "1.0.0",
+          "NLog.Web.AspNetCore": "6.3.0",
           "Repositorys": "1.0.0"
         },
         "runtime": {
@@ -696,6 +735,27 @@
       "sha512": "sha512-N4KeF3cpcm1PUHym1RmakkzfkEv3GRMyofVv40uXsQhCQeglr2OHNcUk2WOG51AKpGO8ynGpo9M/kFXSzghwug==",
       "path": "microsoft.sqlserver.server/1.0.0",
       "hashPath": "microsoft.sqlserver.server.1.0.0.nupkg.sha512"
+    },
+    "NLog/6.2.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Hoxigm/d7wY/+y4y2ILF2ERSojhxgLd8ASBZQbrnm52jB5NHkF4AWW5tZzMxJ/HTOp0bLwClGOokrA31iSXuMA==",
+      "path": "nlog/6.2.2",
+      "hashPath": "nlog.6.2.2.nupkg.sha512"
+    },
+    "NLog.Extensions.Logging/6.3.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ZTgiFC5LrNp32CrgqfOf2CIQmfIVEh2/E2IknNu1c/AofW/Gi7J+rEpIa7yAJoH+BTb1RX13D3XZ4HB0LKzT5A==",
+      "path": "nlog.extensions.logging/6.3.0",
+      "hashPath": "nlog.extensions.logging.6.3.0.nupkg.sha512"
+    },
+    "NLog.Web.AspNetCore/6.3.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-6U2KovjKpU6t60Zf2LWeqMgiF815mu1m54TNPB8Djg+jrLMslfjLSXLGGmDfsVK27i1Y+P82C6uhwRxppEXdKw==",
+      "path": "nlog.web.aspnetcore/6.3.0",
+      "hashPath": "nlog.web.aspnetcore.6.3.0.nupkg.sha512"
     },
     "Swashbuckle.AspNetCore/10.3.1": {
       "type": "package",

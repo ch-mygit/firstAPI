@@ -15,7 +15,7 @@ namespace Repositorys
         }
         public async Task<List<Category>> Get()
         {
-            var Category = await DBContext.Categories.ToListAsync();
+            var Category = await DBContext.Categories.Include(c =>c.Products ).ToListAsync();
             return Category;
 
         }

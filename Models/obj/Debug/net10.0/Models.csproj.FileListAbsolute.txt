@@ -23,3 +23,4 @@ D:\יד\API\MyWebApi\Models\obj\Debug\net10.0\refint\Models.dll
 D:\יד\API\MyWebApi\Models\obj\Debug\net10.0\Models.pdb
 D:\יד\API\MyWebApi\Models\obj\Debug\net10.0\ref\Models.dll
 D:\יד\API\MyWebApi\Models\obj\Debug\net10.0\Models.csproj.Up2Date
+D:\יד\API\MyWebApi\Models\obj\Debug\net10.0\Models.csproj.AssemblyReference.cache

@@ -296,3 +296,7 @@ D:\יד\API\MyWebApi\MyWebApi\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.d
 D:\יד\API\MyWebApi\MyWebApi\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 D:\יד\API\MyWebApi\MyWebApi\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
 D:\יד\API\MyWebApi\MyWebApi\obj\Debug\net10.0\compressed\os6x9swu2h-{0}-sl4ip6qm9h-sl4ip6qm9h.gz
+D:\יד\API\MyWebApi\MyWebApi\bin\Debug\net10.0\nlog.config
+D:\יד\API\MyWebApi\MyWebApi\bin\Debug\net10.0\NLog.dll
+D:\יד\API\MyWebApi\MyWebApi\bin\Debug\net10.0\NLog.Extensions.Logging.dll
+D:\יד\API\MyWebApi\MyWebApi\bin\Debug\net10.0\NLog.Web.AspNetCore.dll
