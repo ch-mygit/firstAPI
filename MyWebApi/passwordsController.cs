@@ -8,6 +8,8 @@ namespace MyWebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    //In C#, types are written in PascalCase: PasswordsController (and rename the file to PasswordsController.cs)
+    //Why doesn't this controller receive the password service interface? The assignment asks it to call the service instead of using Zxcvbn directly
     public class passwordsController : ControllerBase
     {
         // GET: api/<passwordsController>
@@ -29,6 +31,7 @@ namespace MyWebApi.Controllers
         public IActionResult Post([FromBody] string value)
         {
             var v =Zxcvbn.Core.EvaluatePassword(value);
+            //The assignment asks the strength threshold to be kept in appsettings and read with IConfiguration
             return Ok(v.Score);
         }
 

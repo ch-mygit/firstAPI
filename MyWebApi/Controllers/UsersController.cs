@@ -32,6 +32,7 @@ namespace MyWebApi.Controllers
 
         // POST api/<UserController>
         [HttpPost]
+        //Why isn't the password strength checked here? The assignment asks to call the password service and return BadRequest when the score is too low
         public async Task< ActionResult> Post([FromBody] User user)
         {
             //int numberOfUsers = System.IO.File.ReadLines(path).Count();
@@ -42,10 +43,13 @@ namespace MyWebApi.Controllers
             //return CreatedAtAction(nameof(Get), new { id = user.userId },
             //user);
             
+            //Why isn't this call awaited? Post returns void in the repository, so the user may not be saved before Ok() is returned
             repository.Post(user);
             return Ok();
         }
         [HttpPost("login")]
+        //The assignment asks to write a log message with ILogger when a user logs in: receive ILogger<UsersController> in the constructor and call it here
+        //The assignment asks all functions to use async/await: return Task<ActionResult<User>> and await the repository call
         public ActionResult<User> PostLogin([FromBody] LoginUser loginUser)
         {
             //using (StreamReader reader = System.IO.File.OpenText(path))
@@ -61,6 +65,7 @@ namespace MyWebApi.Controllers
             //    }
             //    return NoContent();
             //}
+            //PostLogin in the repository returns a Task: it must be awaited, otherwise res is never null and the result is not the user
             var res=repository.PostLogin(loginUser);
             if (res != null)
             {
@@ -72,6 +77,8 @@ namespace MyWebApi.Controllers
 
             // PUT api/<UserController>/5
             [HttpPut("{id}")]
+            //The assignment asks PUT to return Ok(): change void to IActionResult and return Ok() at the end
+            //Why isn't it implemented? It should call the repository Put with this id (and check the password strength) and return Ok()
             public void Put(int id, [FromBody] User user)
             {
                 //string textToReplace = string.Empty;
@@ -98,6 +105,7 @@ namespace MyWebApi.Controllers
 
             // DELETE api/<UserController>/5
             [HttpDelete("{id}")]
+            //The assignment asks all functions to use async/await: return Task<IActionResult> or Task
             public void Delete(int id)
             {
             }
