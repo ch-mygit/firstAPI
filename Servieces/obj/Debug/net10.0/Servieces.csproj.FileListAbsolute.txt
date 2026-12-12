@@ -34,3 +34,5 @@ D:\יד\API\MyWebApi\Servieces\obj\Debug\net10.0\Servieces.dll
 D:\יד\API\MyWebApi\Servieces\obj\Debug\net10.0\refint\Servieces.dll
 D:\יד\API\MyWebApi\Servieces\obj\Debug\net10.0\Servieces.pdb
 D:\יד\API\MyWebApi\Servieces\obj\Debug\net10.0\ref\Servieces.dll
+D:\יד\API\MyWebApi\Servieces\bin\Debug\net10.0\DTO.dll
+D:\יד\API\MyWebApi\Servieces\bin\Debug\net10.0\DTO.pdb

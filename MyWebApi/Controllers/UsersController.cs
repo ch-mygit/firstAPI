@@ -3,6 +3,7 @@ using  Models;
 using Servieces;
 using System.Text.Json;
 using Repositorys;
+using AutoMapper;
 
 namespace MyWebApi.Controllers
 {

@@ -1,4 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using DTO;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
 using Models;
 using Repositorys;
 
@@ -11,13 +14,15 @@ namespace MyWebApi.Controllers
     public class OrderController : ControllerBase
     {
         private IOrderRepository repository;
+        IMapper mapper;
 
-        public OrderController(IOrderRepository repository)
+        public OrderController(IOrderRepository repository, IMapper mapper)
         {
             this.repository = repository;
+            this.mapper = mapper;
         }
         // GET: api/<OrderController>
-        [HttpGet]
+        //[HttpGet]
         //public IEnumerable<string> Get()
         //{
         //    return new string[] { "value1", "value2" };
@@ -32,10 +37,14 @@ namespace MyWebApi.Controllers
 
         // POST api/<OrderController>
         [HttpPost]
-        public async Task<Order> Post([FromBody] Order order)
+        public async Task<ActionResult<OrderDTO>> Post([FromBody] OrderDTO order)
         {
+            Order or = mapper.Map<Order>(order);
+            Order order1= await repository.Post(or);
+            OrderDTO o=mapper.Map<OrderDTO>(order1);
+            return Ok( o);
 
-            return await repository.Post(order);
+
 
         }
 

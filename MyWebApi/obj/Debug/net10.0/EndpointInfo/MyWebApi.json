@@ -26,7 +26,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Category"
+                    "$ref": "#/components/schemas/CategoryDTO"
                   }
                 }
               },
@@ -34,7 +34,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Category"
+                    "$ref": "#/components/schemas/CategoryDTO"
                   }
                 }
               },
@@ -42,7 +42,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Category"
+                    "$ref": "#/components/schemas/CategoryDTO"
                   }
                 }
               }
@@ -52,53 +52,6 @@
       }
     },
     "/api/Order": {
-      "get": {
-        "tags": [
-          "Order"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Order"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Order"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/Order"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/Order"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Order"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Order"
-                }
-              }
-            }
-          }
-        }
-      },
       "post": {
         "tags": [
           "Order"
@@ -129,17 +82,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Order"
+                  "$ref": "#/components/schemas/OrderDTO"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Order"
+                  "$ref": "#/components/schemas/OrderDTO"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Order"
+                  "$ref": "#/components/schemas/OrderDTO"
                 }
               }
             }
@@ -231,17 +184,26 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/ValueTupleOfListOfProductAndint"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProductsDTO"
+                  }
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ValueTupleOfListOfProductAndint"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProductsDTO"
+                  }
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ValueTupleOfListOfProductAndint"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProductsDTO"
+                  }
                 }
               }
             }
@@ -587,7 +549,11 @@
   },
   "components": {
     "schemas": {
-      "Category": {
+      "CategoryDTO": {
+        "required": [
+          "id",
+          "categoryName"
+        ],
         "type": "object",
         "properties": {
           "id": {
@@ -599,19 +565,7 @@
             "format": "int32"
           },
           "categoryName": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "products": {
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "$ref": "#/components/schemas/Product"
-            }
+            "type": "string"
           }
         }
       },
@@ -677,6 +631,47 @@
           }
         }
       },
+      "OrderDTO": {
+        "required": [
+          "id",
+          "date",
+          "orderSum",
+          "userName",
+          "orederItemsNames"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "orderSum": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "userName": {
+            "type": "string"
+          },
+          "orederItemsNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "OrderItem": {
         "type": "object",
         "properties": {
@@ -714,7 +709,15 @@
           }
         }
       },
-      "Product": {
+      "ProductsDTO": {
+        "required": [
+          "id",
+          "productName",
+          "price",
+          "description",
+          "imageName",
+          "categoryName"
+        ],
         "type": "object",
         "properties": {
           "id": {
@@ -726,18 +729,7 @@
             "format": "int32"
           },
           "productName": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "categoryId": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
-            "format": "int32"
+            "type": "string"
           },
           "price": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
@@ -748,25 +740,13 @@
             "format": "double"
           },
           "description": {
-            "type": [
-              "null",
-              "string"
-            ]
+            "type": "string"
           },
           "imageName": {
-            "type": [
-              "null",
-              "string"
-            ]
+            "type": "string"
           },
-          "orderItems": {
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "$ref": "#/components/schemas/OrderItem"
-            }
+          "categoryName": {
+            "type": "string"
           }
         }
       },
@@ -812,9 +792,6 @@
             "format": "int32"
           }
         }
-      },
-      "ValueTupleOfListOfProductAndint": {
-        "type": "object"
       }
     }
   },

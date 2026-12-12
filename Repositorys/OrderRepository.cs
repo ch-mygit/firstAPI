@@ -20,6 +20,19 @@ namespace Repositorys
             return order;
 
         }
+        public async Task<List<OrderItem>> PostOrderItems(List<OrderItem> orders)
+        {
+      
+            foreach (OrderItem order in orders)
+            {
+                await DBContext.OrderItems.AddAsync(order);
+                    
+                
+            }
+            await DBContext.SaveChangesAsync();
+            return orders;
+
+        }
 
     }
 }

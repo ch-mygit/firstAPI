@@ -1,0 +1,14 @@
+D:\יד\API\MyWebApi\DTO\bin\Debug\net10.0\DTO.deps.json
+D:\יד\API\MyWebApi\DTO\bin\Debug\net10.0\DTO.dll
+D:\יד\API\MyWebApi\DTO\bin\Debug\net10.0\DTO.pdb
+D:\יד\API\MyWebApi\DTO\obj\Debug\net10.0\DTO.csproj.AssemblyReference.cache
+D:\יד\API\MyWebApi\DTO\obj\Debug\net10.0\DTO.GeneratedMSBuildEditorConfig.editorconfig
+D:\יד\API\MyWebApi\DTO\obj\Debug\net10.0\DTO.AssemblyInfoInputs.cache
+D:\יד\API\MyWebApi\DTO\obj\Debug\net10.0\DTO.AssemblyInfo.cs
+D:\יד\API\MyWebApi\DTO\obj\Debug\net10.0\DTO.csproj.CoreCompileInputs.cache
+D:\יד\API\MyWebApi\DTO\obj\Debug\net10.0\DTO.sourcelink.json
+D:\יד\API\MyWebApi\DTO\obj\Debug\net10.0\DTO.dll
+D:\יד\API\MyWebApi\DTO\obj\Debug\net10.0\refint\DTO.dll
+D:\יד\API\MyWebApi\DTO\obj\Debug\net10.0\DTO.pdb
+D:\יד\API\MyWebApi\DTO\obj\Debug\net10.0\ref\DTO.dll
+D:\יד\API\MyWebApi\DTO\obj\Debug\net10.0\DTO.csproj.Up2Date

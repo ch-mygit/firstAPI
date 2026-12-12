@@ -1,9 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "VPknhgITklE=",
+  "dgSpecHash": "vpCrA/1PgpE=",
   "success": true,
   "projectFilePath": "D:\\יד\\API\\MyWebApi\\MyWebApi\\MyWebApi.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\Chavi\\.nuget\\packages\\automapper\\12.0.0\\automapper.12.0.0.nupkg.sha512",
+    "C:\\Users\\Chavi\\.nuget\\packages\\automapper.extensions.microsoft.dependencyinjection\\12.0.0\\automapper.extensions.microsoft.dependencyinjection.12.0.0.nupkg.sha512",
     "C:\\Users\\Chavi\\.nuget\\packages\\azure.core\\1.50.0\\azure.core.1.50.0.nupkg.sha512",
     "C:\\Users\\Chavi\\.nuget\\packages\\azure.identity\\1.17.1\\azure.identity.1.17.1.nupkg.sha512",
     "C:\\Users\\Chavi\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.15\\microsoft.aspnetcore.openapi.10.0.15.nupkg.sha512",
@@ -43,5 +45,42 @@
     "C:\\Users\\Chavi\\.nuget\\packages\\system.security.cryptography.protecteddata\\9.0.11\\system.security.cryptography.protecteddata.9.0.11.nupkg.sha512",
     "C:\\Users\\Chavi\\.nuget\\packages\\zxcvbn-core\\8.0.0-beta0002\\zxcvbn-core.8.0.0-beta0002.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'AutoMapper' 12.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-6vhm-j9h7-f9gh",
+      "projectPath": "D:\\יד\\API\\MyWebApi\\MyWebApi\\MyWebApi.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\יד\\API\\MyWebApi\\MyWebApi\\MyWebApi.csproj",
+      "libraryId": "AutoMapper",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'AutoMapper' 12.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-gpwp-5797-mjff",
+      "projectPath": "D:\\יד\\API\\MyWebApi\\MyWebApi\\MyWebApi.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\יד\\API\\MyWebApi\\MyWebApi\\MyWebApi.csproj",
+      "libraryId": "AutoMapper",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'AutoMapper' 12.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-rvv3-g6hj-g44x",
+      "projectPath": "D:\\יד\\API\\MyWebApi\\MyWebApi\\MyWebApi.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\יד\\API\\MyWebApi\\MyWebApi\\MyWebApi.csproj",
+      "libraryId": "AutoMapper",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }
