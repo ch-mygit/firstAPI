@@ -1,8 +1,8 @@
 ﻿
-var obj =JSON.parse( sessionStorage.getItem('CurrentUser'))
+var obj =JSON.parse(sessionStorage.getItem('CurrentUser'))
 
-   const firstname= document.querySelector(".firstname").value= obj.firstname
-    const lastname= document.querySelector(".lastname").value= obj.lastname
+const firstname = document.querySelector(".firstname").value= obj.firstName
+    const lastname= document.querySelector(".lastname").value= obj.lastName
     const password= document.querySelector(".password").value= obj.password
     const email= document.querySelector(".email").value= obj.email
 async function setDetails() {
@@ -14,9 +14,9 @@ async function setDetails() {
         email: document.querySelector(".email").value
     }
 
-    console.log(obj.userId)
+    console.log(obj.id)
     try {
-        const responsePut = await fetch(`API/Users/${obj.userId}`, {
+        const responsePut = await fetch(`API/Users/${obj.id}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json'
@@ -30,7 +30,7 @@ async function setDetails() {
             UpdateData.lastname = document.querySelector(".lastname").value
             UpdateData.password = document.querySelector(".password").value
             sessionStorage.setItem('Put data', JSON.stringify(UpdateData))
-            window.location.href = "UserDetails.html";
+           alert("העדכון בוצע בהצלחה")
         }
         else {
             console.log('error')

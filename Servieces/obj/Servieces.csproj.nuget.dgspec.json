@@ -702,12 +702,12 @@
         }
       }
     },
-    "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositorys.csproj": {
+    "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositories.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositorys.csproj",
-        "projectName": "Repositorys",
-        "projectPath": "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositorys.csproj",
+        "projectUniqueName": "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositories.csproj",
+        "projectName": "Repositories",
+        "projectPath": "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositories.csproj",
         "packagesPath": "C:\\Users\\Chavi\\.nuget\\packages\\",
         "outputPath": "D:\\יד\\API\\MyWebApi\\Repositorys\\obj\\",
         "projectStyle": "PackageReference",
@@ -1096,8 +1096,8 @@
               "D:\\יד\\API\\MyWebApi\\Models\\Models.csproj": {
                 "projectPath": "D:\\יד\\API\\MyWebApi\\Models\\Models.csproj"
               },
-              "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositorys.csproj": {
-                "projectPath": "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositorys.csproj"
+              "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositories.csproj": {
+                "projectPath": "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositories.csproj"
               }
             }
           }

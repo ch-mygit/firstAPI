@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using Models;
-namespace Repositorys;
+namespace Repositories;
 
 public partial class storeDBContext : DbContext
 {

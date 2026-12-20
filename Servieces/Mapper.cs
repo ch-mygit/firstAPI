@@ -4,7 +4,7 @@ using System.Text;
 using AutoMapper;
 using Models;
 using DTO;
-namespace Servieces
+namespace Services
 {
     public class Mapper:Profile
     {
@@ -15,7 +15,7 @@ namespace Servieces
             CreateMap<CategoryDTO,Category>();
             CreateMap< ProductsDTO,Product>();
             CreateMap<Product,ProductsDTO>();
-            CreateMap<ProductsDTO, Product>();
+          
 
             CreateMap<Order, OrderDTO>();
             CreateMap<OrderDTO, Order>();

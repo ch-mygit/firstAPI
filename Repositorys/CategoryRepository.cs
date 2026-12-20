@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Repositorys
+namespace Repositories
 {
     public class CategoryRepository : ICategoryRepository
     {

@@ -1,11 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Models;
-using Repositorys;
+using Repositories;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Servieces
+namespace Services
 {
     internal class ProductsServices : IProductsServices
     {

@@ -47,7 +47,7 @@ async function getResposeLogin() {
         const res = await responsePost.json();
         console.log('post data:', res);
         sessionStorage.setItem('CurrentUser', JSON.stringify(res))
-        alert("העדכון התבצע בהצלחה")
+        
     }
     catch (e) {
         alert(e.message)

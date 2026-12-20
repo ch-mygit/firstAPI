@@ -6,7 +6,7 @@ using System.Text.Json;
 
 
 
-namespace Repositorys
+namespace Repositories
 {
     public class repository :Irepository
     {
@@ -53,47 +53,24 @@ namespace Repositorys
         
         // POST api/<UserController>
 
-        public async  void Post(User user)
+        public async  Task<User> Post(User user)
         {
-            //int numberOfUsers = System.IO.File.ReadLines("E:\\יד\\API\\MyWebApi\\MyWebApi\\text.txt").Count();
-            //user.Id = numberOfUsers + 1;
-            //string userJson = JsonSerializer.Serialize(user);
-            //System.IO.File.AppendAllText("E:\\יד\\API\\MyWebApi\\MyWebApi\\text.txt", userJson +
-            //Environment.NewLine);
-            //return user;
-            User userToAdd = new User
-            {
-                FirstName= user.FirstName,
-                LastName= user.LastName,
-                Password= user.Password,
-                Email= user.Email
-
-            };
-            var useradded = await DBContext.Users.AddAsync(userToAdd);
+            var useradded = await DBContext.Users.AddAsync(user);
             DBContext.SaveChanges();
-
-            //return useradded;
+            if (useradded != null)
+            {
+                return user;
+            }
+            return null;
+            
 
         }
-
-        public async Task< User> PostLogin(LoginUser loginUser)
+        public async Task<User> PostLogin(LoginUser loginUser)
         {
-            //using (StreamReader reader = System.IO.File.OpenText("E:\\יד\\API\\MyWebApi\\MyWebApi\\text.txt"))
-            //{
-            //    string? currentUserInFile;
-            //    while ((currentUserInFile = reader.ReadLine()) != null)
-            //    {
-            //        User user =
-            //        JsonSerializer.Deserialize<User>(currentUserInFile);
-            //        if (user.Email == loginUser.email && user.Password==
-            //        loginUser.password)
-            //            return user;
-            //    }
-            //    return new User();
-            //}
+           
             var user = await DBContext.Users.FirstOrDefaultAsync(u=>u.Email==loginUser.email&&u.Password==loginUser.password); 
            
-            if(user.Email != null) {
+            if(user != null) {
                 
                 return user;
             }
@@ -105,32 +82,14 @@ namespace Repositorys
 
         public async Task<User> Put(int id, User user)
         {
-            //string textToReplace = string.Empty;
-            //using (StreamReader reader =
-            //System.IO.File.OpenText("E:\\יד\\API\\MyWebApi\\MyWebApi\\text.txt"))
-            //{
-            //    string currentUserInFile;
-            //    while ((currentUserInFile = reader.ReadLine()) != null)
-            //    {
-            //        User user1 =
-            //        JsonSerializer.Deserialize<User>(currentUserInFile);
-            //        if (user1.Id== id)
-            //            textToReplace = currentUserInFile;
-            //    }
-            //}
-            //if (textToReplace != string.Empty)
-            //{
-            //    string text = System.IO.File.ReadAllText("E:\\יד\\API\\MyWebApi\\MyWebApi\\text.txt");
-            //    text = text.Replace(textToReplace,
-            //    JsonSerializer.Serialize(user));
-            //    System.IO.File.WriteAllText("E:\\יד\\API\\MyWebApi\\MyWebApi\\text.txt", text);
-            //}
+            
             var userToUpdate = await DBContext.Users.FindAsync(id);
             if (userToUpdate == null)
             {
                 return null;
             }
-            DBContext.Entry(userToUpdate).CurrentValues.SetValues(user);
+            user.Id = id;
+            DBContext.Users.Entry(userToUpdate).CurrentValues.SetValues(user);
             await DBContext.SaveChangesAsync();
             return userToUpdate;
         }

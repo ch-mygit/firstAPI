@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Repositorys")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c0181f5a16bd0fc4ab18921d2af6173851068e4a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3211086e1bfd3d04eb88518eb5170be7881884ba")]
 [assembly: System.Reflection.AssemblyProductAttribute("Repositorys")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Repositorys")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

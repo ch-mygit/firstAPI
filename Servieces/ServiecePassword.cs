@@ -1,10 +1,21 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Mvc;
+using System;
 using System.Collections.Generic;
 using System.Text;
+using Models;
+using Repositories;
 
-namespace Servieces
+
+namespace Services
 {
-    internal class ServiecePassword
+    public class ServiecePassword : IServiecePassword
     {
+
+        // POST api/<passwordsController>
+        public int Post([FromBody] string value)
+        {
+            return Zxcvbn.Core.EvaluatePassword(value ?? "").Score;
+        }
+
     }
 }

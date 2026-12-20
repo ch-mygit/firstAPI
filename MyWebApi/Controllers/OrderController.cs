@@ -3,7 +3,7 @@ using DTO;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Models;
-using Repositorys;
+using Repositories;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -40,10 +40,19 @@ namespace MyWebApi.Controllers
         public async Task<ActionResult<OrderDTO>> Post([FromBody] OrderDTO order)
         {
             Order or = mapper.Map<Order>(order);
-            Order order1= await repository.Post(or);
-            OrderDTO o=mapper.Map<OrderDTO>(order1);
-            return Ok( o);
+            Order order1 = await repository.Post(or);
+            foreach(OrderItem item in or.OrderItems)
+            { 
+                item.OrderId = order1.Id;
 
+            }
+            await repository.PostOrderItems(or.OrderItems.ToList());
+
+            
+            OrderDTO result = mapper.Map<OrderDTO>(order1);
+
+            return Ok(result);
+           
 
 
         }

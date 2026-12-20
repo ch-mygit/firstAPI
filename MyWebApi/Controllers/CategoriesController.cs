@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Models;
-using Repositorys;
-using Servieces;
+using Repositories;
+using Services;
 using AutoMapper;
 using DTO;
 

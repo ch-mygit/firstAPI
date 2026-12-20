@@ -1,6 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Zxcvbn;
+using Services;
+using Models;
 
+using Microsoft.EntityFrameworkCore;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -10,6 +13,11 @@ namespace MyWebApi.Controllers
     [ApiController]
     public class passwordsController : ControllerBase
     {
+        IServiecePassword servieces;
+        public passwordsController(IServiecePassword servieces)
+        {
+            this.servieces = servieces;
+        }
         // GET: api/<passwordsController>
         [HttpGet]
         public IEnumerable<string> Get()
@@ -26,10 +34,15 @@ namespace MyWebApi.Controllers
 
         // POST api/<passwordsController>
         [HttpPost]
-        public IActionResult Post([FromBody] string value)
+        public ActionResult<int> Post([FromBody] string value)
         {
-            var v =Zxcvbn.Core.EvaluatePassword(value);
-            return Ok(v.Score);
+            int v = servieces.Post(value);
+           if(v>=3)
+            {
+                return Ok(v);
+            }
+            return BadRequest();
+            
         }
 
         // PUT api/<passwordsController>/5

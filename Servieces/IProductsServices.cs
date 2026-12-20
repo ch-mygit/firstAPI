@@ -1,6 +1,6 @@
 ﻿using Models;
 
-namespace Servieces
+namespace Services
 {
     internal interface IProductsServices
     {

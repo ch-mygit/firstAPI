@@ -10,8 +10,8 @@ namespace DTO
         int ? Id,
         DateOnly Date,
         decimal OrderSum,
-        string UserName,
-        
+        string ? UserName,
+        int UserId,
         List<OrderItemDTO> OrederItems
         );
 }

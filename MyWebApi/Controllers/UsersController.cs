@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using  Models;
-using Servieces;
+using Services;
 using System.Text.Json;
-using Repositorys;
+using Repositories;
 using AutoMapper;
 
 namespace MyWebApi.Controllers
@@ -12,10 +12,12 @@ namespace MyWebApi.Controllers
     public class UsersController : ControllerBase
     {
         Irepository repository;
+        ILogger<UsersController> _logger;
 
-        public UsersController(Irepository repository)
+        public UsersController(Irepository repository, ILogger<UsersController> logger)
         {
             this.repository = repository;
+            _logger = logger;
         }
         // GET: api/<UserController>
         //[HttpGet]
@@ -33,68 +35,50 @@ namespace MyWebApi.Controllers
 
         // POST api/<UserController>
         [HttpPost]
-        public async Task< ActionResult> Post([FromBody] User user)
+        public async Task< ActionResult<User>> Post([FromBody] User user)
         {
-            //int numberOfUsers = System.IO.File.ReadLines(path).Count();
-            //user.userId = numberOfUsers + 1;
-            //string userJson = JsonSerializer.Serialize(user);
-            //System.IO.File.AppendAllText(path, userJson +
-            //Environment.NewLine);
-            //return CreatedAtAction(nameof(Get), new { id = user.userId },
-            //user);
-            
-            repository.Post(user);
-            return Ok();
-        }
-        [HttpPost("login")]
-        public ActionResult<User> PostLogin([FromBody] LoginUser loginUser)
-        {
-            //using (StreamReader reader = System.IO.File.OpenText(path))
-            //{
-            //    string? currentUserInFile;
-            //    while ((currentUserInFile = reader.ReadLine()) != null)
-            //    {
-            //        User user =
-            //        JsonSerializer.Deserialize<User>(currentUserInFile);
-            //        if (user.email == loginUser.email && user.password ==
-            //        loginUser.password)
-            //            return user;
-            //    }
-            //    return NoContent();
-            //}
-            var res=repository.PostLogin(loginUser);
+          
+            var res =await repository.Post(user);
             if (res != null)
             {
+                _logger.LogInformation("Registered user {UserId}", user.Id);
+                 return Created($"api/Users/{res.Id}", res);
+            }
+            return BadRequest();
+        }
+        [HttpPost("login")]
+        public async Task<ActionResult<User>> PostLogin([FromBody] LoginUser loginUser)
+        {
+            
+            var res=await repository.PostLogin(loginUser);
+            if (res != null)
+            {
+                _logger.LogInformation("User with details:id={res.id},Email={Email},FirstName={FirstName},LastName={LastName} logged in", res.Id, res.Email, res.FirstName, res.LastName);
                 return Ok(res);
             }
-            return NoContent();
+            else
+            {
+                _logger.LogWarning("Failed login attempt for email {Email}", loginUser.email);
+                return NoContent();
+            }
         }
 
 
             // PUT api/<UserController>/5
             [HttpPut("{id}")]
-            public void Put(int id, [FromBody] User user)
+            public async Task<ActionResult<User>> Put(int id, User user)
             {
-                //string textToReplace = string.Empty;
-                //using (StreamReader reader =
-                //System.IO.File.OpenText(path))
-                //{
-                //    string currentUserInFile;
-                //    while ((currentUserInFile = reader.ReadLine()) != null)
-                //    {
-                //        User user1 =
-                //        JsonSerializer.Deserialize<User>(currentUserInFile);
-                //        if (user1.userId == id)
-                //            textToReplace = currentUserInFile;
-                //    }
-                //}
-                //if (textToReplace != string.Empty)
-                //{
-                //    string text = System.IO.File.ReadAllText(path);
-                //    text = text.Replace(textToReplace,
-                //    JsonSerializer.Serialize(user));
-                //    System.IO.File.WriteAllText(path, text);
-                //}
+                var res = await repository.Put(id, user);
+            if (res != null)
+            {
+                _logger.LogInformation("Updated user {UserId}", id);
+                return Ok(res);
+            }
+            else
+            {
+                _logger.LogInformation("Failed Updated user {UserId}", id);
+                return NotFound();
+            }
             }
 
             // DELETE api/<UserController>/5

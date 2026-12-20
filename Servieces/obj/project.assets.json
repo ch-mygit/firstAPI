@@ -801,6 +801,19 @@
           "buildTransitive/net8.0/_._": {}
         }
       },
+      "zxcvbn-core/8.0.0-beta0002": {
+        "type": "package",
+        "compile": {
+          "lib/netstandard2.0/zxcvbn-core.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/netstandard2.0/zxcvbn-core.dll": {
+            "related": ".xml"
+          }
+        }
+      },
       "DTO/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
@@ -828,7 +841,7 @@
           "bin/placeholder/Models.dll": {}
         }
       },
-      "Repositorys/1.0.0": {
+      "Repositories/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
@@ -838,10 +851,10 @@
           "NLog.Web.AspNetCore": "6.3.0"
         },
         "compile": {
-          "bin/placeholder/Repositorys.dll": {}
+          "bin/placeholder/Repositories.dll": {}
         },
         "runtime": {
-          "bin/placeholder/Repositorys.dll": {}
+          "bin/placeholder/Repositories.dll": {}
         }
       }
     }
@@ -1944,6 +1957,26 @@
         "useSharedDesignerContext.txt"
       ]
     },
+    "zxcvbn-core/8.0.0-beta0002": {
+      "sha512": "3l1tIg+glhOo02hjxjyk1SMEvbrKV4K2znGMePAg05HEEEhxS8nWBxSMUz/o69+FpjsgL0G70IWgO1gKPjdQfg==",
+      "type": "package",
+      "path": "zxcvbn-core/8.0.0-beta0002",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "CHANGELOG.md",
+        "LICENSE",
+        "README.md",
+        "lib/net461/zxcvbn-core.dll",
+        "lib/net461/zxcvbn-core.xml",
+        "lib/netstandard1.3/zxcvbn-core.dll",
+        "lib/netstandard1.3/zxcvbn-core.xml",
+        "lib/netstandard2.0/zxcvbn-core.dll",
+        "lib/netstandard2.0/zxcvbn-core.xml",
+        "zxcvbn-core.8.0.0-beta0002.nupkg.sha512",
+        "zxcvbn-core.nuspec"
+      ]
+    },
     "DTO/1.0.0": {
       "type": "project",
       "path": "../DTO/DTO.csproj",
@@ -1954,10 +1987,10 @@
       "path": "../Models/Models.csproj",
       "msbuildProject": "../Models/Models.csproj"
     },
-    "Repositorys/1.0.0": {
+    "Repositories/1.0.0": {
       "type": "project",
-      "path": "../Repositorys/Repositorys.csproj",
-      "msbuildProject": "../Repositorys/Repositorys.csproj"
+      "path": "../Repositorys/Repositories.csproj",
+      "msbuildProject": "../Repositorys/Repositories.csproj"
     }
   },
   "projectFileDependencyGroups": {
@@ -1966,7 +1999,8 @@
       "DTO >= 1.0.0",
       "Models >= 1.0.0",
       "NLog.Web.AspNetCore >= 6.3.0",
-      "Repositorys >= 1.0.0"
+      "Repositories >= 1.0.0",
+      "zxcvbn-core >= 8.0.0-beta0002"
     ]
   },
   "packageFolders": {
@@ -1976,9 +2010,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\יד\\API\\MyWebApi\\Servieces\\Servieces.csproj",
-      "projectName": "Servieces",
-      "projectPath": "D:\\יד\\API\\MyWebApi\\Servieces\\Servieces.csproj",
+      "projectUniqueName": "D:\\יד\\API\\MyWebApi\\Servieces\\Services.csproj",
+      "projectName": "Services",
+      "projectPath": "D:\\יד\\API\\MyWebApi\\Servieces\\Services.csproj",
       "packagesPath": "C:\\Users\\Chavi\\.nuget\\packages\\",
       "outputPath": "D:\\יד\\API\\MyWebApi\\Servieces\\obj\\",
       "projectStyle": "PackageReference",
@@ -2008,8 +2042,8 @@
             "D:\\יד\\API\\MyWebApi\\Models\\Models.csproj": {
               "projectPath": "D:\\יד\\API\\MyWebApi\\Models\\Models.csproj"
             },
-            "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositorys.csproj": {
-              "projectPath": "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositorys.csproj"
+            "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositories.csproj": {
+              "projectPath": "D:\\יד\\API\\MyWebApi\\Repositorys\\Repositories.csproj"
             }
           }
         }
@@ -2038,6 +2072,10 @@
           "NLog.Web.AspNetCore": {
             "target": "Package",
             "version": "[6.3.0, )"
+          },
+          "zxcvbn-core": {
+            "target": "Package",
+            "version": "[8.0.0-beta0002, )"
           }
         },
         "imports": [

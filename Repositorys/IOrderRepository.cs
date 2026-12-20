@@ -1,6 +1,6 @@
 ﻿using Models;
 
-namespace Repositorys
+namespace Repositories
 {
     public interface IOrderRepository
     {

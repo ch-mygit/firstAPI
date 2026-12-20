@@ -1,12 +1,12 @@
-﻿using static Models.Model;
-using Repositorys;
-namespace Servieces
+﻿using  Models;
+using Repositories;
+namespace Services
 {
-    public class Servieces : IServieces
+    public class Services : IServieces
     {
         IServieces repo;
 
-        public Servieces(IServieces repo)
+        public Services(IServieces repo)
         {
             this.repo = repo;
         }

@@ -23,7 +23,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Models\Models.csproj" />
-    <ProjectReference Include="..\Servieces\Servieces.csproj" />
+    <ProjectReference Include="..\Servieces\Services.csproj" />
   </ItemGroup>
 
   <ItemGroup>
