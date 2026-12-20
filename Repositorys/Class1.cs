@@ -21,6 +21,7 @@ namespace Repositorys
 
         // GET: api/<UserController>
 
+        //The assignment asks all functions to use async/await: return a Task. Is this leftover template method needed?
         public IEnumerable<string> Get()
         {
             return new string[] { "value1", "value2" };
@@ -53,6 +54,7 @@ namespace Repositorys
         
         // POST api/<UserController>
 
+        //The assignment asks not to use async void: return Task<User> and await it in the controller
         public async  void Post(User user)
         {
             //int numberOfUsers = System.IO.File.ReadLines("E:\\יד\\API\\MyWebApi\\MyWebApi\\text.txt").Count();
@@ -70,6 +72,7 @@ namespace Repositorys
 
             };
             var useradded = await DBContext.Users.AddAsync(userToAdd);
+            //The assignment asks all functions to use async/await: use await DBContext.SaveChangesAsync()
             DBContext.SaveChanges();
 
             //return useradded;
@@ -93,6 +96,7 @@ namespace Repositorys
             //}
             var user = await DBContext.Users.FirstOrDefaultAsync(u=>u.Email==loginUser.email&&u.Password==loginUser.password); 
            
+            //What happens here when no user matches? user is null, so user.Email throws and login returns 500 instead of 204
             if(user.Email != null) {
                 
                 return user;
