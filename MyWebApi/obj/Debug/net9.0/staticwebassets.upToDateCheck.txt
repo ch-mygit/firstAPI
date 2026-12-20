@@ -1,8 +1,0 @@
-D:\יד\API\MyWebApi\MyWebApi\wwwroot\UpdateDetails.html
-D:\יד\API\MyWebApi\MyWebApi\wwwroot\home.html
-D:\יד\API\MyWebApi\MyWebApi\wwwroot\Update.js
-D:\יד\API\MyWebApi\MyWebApi\wwwroot\home.js
-wwwroot\home.html
-wwwroot\home.js
-wwwroot\Update.js
-wwwroot\UpdateDetails.html
