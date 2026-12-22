@@ -7,11 +7,18 @@ namespace DTO
 {
     public record OrderDTO
     (
-        int ? Id,
+        int Id,
         DateOnly Date,
         decimal OrderSum,
-        string ? UserName,
         int UserId,
-        List<OrderItemDTO> OrederItems
-        );
+        List<OrderItemDTO> OrderItems
+    );
+    public record OrderGetDTO
+    (
+         DateOnly Date,
+        decimal OrderSum,
+        int UserId,
+        List<OrderItemGetDTO> OrderItems
+    );
+
 }

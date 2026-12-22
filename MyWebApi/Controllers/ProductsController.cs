@@ -1,8 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using DTO;
+using Microsoft.AspNetCore.Mvc;
 using Models;
 using Repositories;
-using DTO;
-using AutoMapper;
+using Zxcvbn;
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
 namespace MyWebApi.Controllers
@@ -21,13 +22,14 @@ namespace MyWebApi.Controllers
         }
         // GET: api/<ProductsController>
         [HttpGet]
-        public async Task<List<ProductsDTO>> Get(int position, int skip, string? desc, [FromQuery] int?[] categoryIds, int? minPrice, int? maxPrice)
+        public async Task<ActionResult<ProductPageResponseDTO>> Get(int position, int skip, string? desc, [FromQuery] int?[] categoryIds, int? minPrice, int? maxPrice)
         {
              
             var c=await repository.Get( position,  skip,  desc,categoryIds,minPrice, maxPrice);
-            List<ProductsDTO> products = mapper1.Map<List<ProductsDTO>>(c);
-            return products;
-            
+
+            List<ProductsDTO> products = mapper1.Map<List<ProductsDTO>>(c.Items);
+            return Ok(new ProductPageResponseDTO(products, c.TotalCount));
+
         }
 
         //// GET api/<ProductsController>/5

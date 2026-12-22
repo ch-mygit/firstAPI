@@ -7,12 +7,21 @@ namespace DTO
 {
     public record OrderItemDTO
     (
-int id,
-int OrderId,
+        int id,
+        int OrderId,
 
- int ProductId,
+        int ProductId,
 
-   int Quantity
+        int Quantity
+
+
+    );
+    public record OrderItemGetDTO
+    (
+
+        int ProductId,
+
+        int Quantity
 
 
     );

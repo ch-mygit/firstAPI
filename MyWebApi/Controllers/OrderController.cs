@@ -37,16 +37,17 @@ namespace MyWebApi.Controllers
 
         // POST api/<OrderController>
         [HttpPost]
-        public async Task<ActionResult<OrderDTO>> Post([FromBody] OrderDTO order)
+        public async Task<ActionResult<OrderDTO>> Post([FromBody] OrderGetDTO order)
         {
             Order or = mapper.Map<Order>(order);
+            List<OrderItem> orderItems = mapper.Map<List<OrderItem>>(order.OrderItems);
             Order order1 = await repository.Post(or);
-            foreach(OrderItem item in or.OrderItems)
+            foreach(OrderItem item in orderItems)
             { 
                 item.OrderId = order1.Id;
 
             }
-            await repository.PostOrderItems(or.OrderItems.ToList());
+            await repository.PostOrderItems(orderItems);
 
             
             OrderDTO result = mapper.Map<OrderDTO>(order1);

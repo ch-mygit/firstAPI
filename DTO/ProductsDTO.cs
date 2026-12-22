@@ -16,4 +16,5 @@ namespace DTO
 
 
     );
+    public record ProductPageResponseDTO(List<ProductsDTO> Items, int TotalCount);
 }
